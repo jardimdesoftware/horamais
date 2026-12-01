@@ -25,6 +25,9 @@ para o histórico completo. O procedimento de atualização está em
 
 ### Segurança
 
+- **Backend:** pacotes do Alpine atualizados na imagem de produção para
+  corrigir a vulnerabilidade alta do OpenSSL detectada pelo Trivy
+  ([#546](https://github.com/jardimdesoftware/horamais/pull/546)).
 - **Frontend:** `cross-spawn` atualizado para 7.1.2 nas ferramentas de
   desenvolvimento, corrigindo o alerta crítico da dependência
   ([#546](https://github.com/jardimdesoftware/horamais/pull/546)).
