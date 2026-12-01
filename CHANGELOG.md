@@ -17,7 +17,8 @@ para o histórico completo. O procedimento de atualização está em
 - **Backend e frontend:** dependências atualizadas em conjunto, com AutoMapper
   e Entity Framework alinhados entre projetos e versões compatíveis com .NET 8,
   TypeScript 6 e os plugins de lint existentes. Os PRs de dependências sobrepostos
-  foram consolidados para evitar conflitos de versão.
+  foram consolidados para evitar conflitos de versão
+  ([#546](https://github.com/jardimdesoftware/horamais/pull/546)).
 - **CI/CD:** o build do frontend usa uma URL local de validação, permitindo
   validar PRs do Dependabot sem secrets de produção. Os workflows executam os
   testes do frontend e do backend antes de construir as imagens.
