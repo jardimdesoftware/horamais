@@ -25,6 +25,9 @@ para o histórico completo. O procedimento de atualização está em
 
 ### Segurança
 
+- **Frontend:** `cross-spawn` atualizado para 7.1.2 nas ferramentas de
+  desenvolvimento, corrigindo o alerta crítico da dependência
+  ([#546](https://github.com/jardimdesoftware/horamais/pull/546)).
 - **Backend:** `System.Security.Cryptography.Xml` atualizado para 10.0.13,
   corrigindo os achados altos do Trivy durante a validação da administração
   de usuários ([#504](https://github.com/jardimdesoftware/horamais/issues/504)).
