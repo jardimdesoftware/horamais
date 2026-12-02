@@ -1,6 +1,6 @@
 version: 2
 updates:
-  # Back.API
+  # A solução inclui Application, Domain, Infrastructure e todos os testes.
   - package-ecosystem: "nuget"
     directory: "/back/Back.API"
     schedule:
@@ -8,46 +8,19 @@ updates:
     open-pull-requests-limit: 5
     allow:
       - dependency-type: "all"
+    # Migrações major precisam validar o runtime .NET 8 e as APIs em conjunto.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+      # A linha 4.1 exige System.IO.Hashing 11, sem suporte ao .NET 8.
+      - dependency-name: "AWSSDK.S3"
+        versions: [">=4.1"]
     commit-message:
       prefix: "chore"
     labels:
       - "type: chore"
     groups:
-      dependencias-back-api:
-        patterns:
-          - "*"
-
-  # Back.Application
-  - package-ecosystem: "nuget"
-    directory: "/back/Back.Application"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 5
-    allow:
-      - dependency-type: "all"
-    commit-message:
-      prefix: "chore"
-    labels:
-      - "type: chore"
-    groups:
-      dependencias-back-application:
-        patterns:
-          - "*"
-
-  # Back.Domain
-  - package-ecosystem: "nuget"
-    directory: "/back/Back.Domain"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 5
-    allow:
-      - dependency-type: "all"
-    commit-message:
-      prefix: "chore"
-    labels:
-      - "type: chore"
-    groups:
-      dependencias-back-domain:
+      dependencias-back:
         patterns:
           - "*"
 
@@ -59,6 +32,14 @@ updates:
     open-pull-requests-limit: 5
     allow:
       - dependency-type: "all"
+    # typescript-eslint ainda não aceita TS 7; os plugins atuais usam ESLint 9.
+    ignore:
+      - dependency-name: "typescript"
+        versions: [">=7"]
+      - dependency-name: "eslint"
+        versions: [">=10"]
+      - dependency-name: "@eslint/js"
+        versions: [">=10"]
     commit-message:
       prefix: "chore"
     labels:

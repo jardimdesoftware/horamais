@@ -207,6 +207,11 @@ jobs:
           cd back/Back.API
           dotnet build Back.sln --no-restore
 
+      - name: Run tests
+        run: |
+          cd back/Back.API
+          dotnet test Back.sln --no-build
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 

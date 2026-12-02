@@ -15,6 +15,9 @@ RUN dotnet publish "Back.API.csproj" -c Release -o /app/publish /p:UseAppHost=fa
 FROM mcr.microsoft.com/dotnet/aspnet:8.0-alpine-extra
 WORKDIR /app
 
+# Aplica as correções de segurança do Alpine antes de preparar o runtime.
+RUN apk upgrade --no-cache
+
 #Versionamento no runtime
 ARG VERSION=dev
 ARG REVISION=local
