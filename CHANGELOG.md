@@ -25,6 +25,10 @@ para o histórico completo. O procedimento de atualização está em
 
 ### Segurança
 
+- **Backend:** biblioteca de configuração alinhada à versão 10.0.15 para
+  remover do grafo da API dependências antigas de HTTP e expressões regulares
+  trazidas pelo .NET Standard 1.6.1
+  ([#548](https://github.com/jardimdesoftware/horamais/pull/548)).
 - **Backend:** pacotes do Alpine atualizados na imagem de produção para
   corrigir a vulnerabilidade alta do OpenSSL detectada pelo Trivy
   ([#546](https://github.com/jardimdesoftware/horamais/pull/546)).
