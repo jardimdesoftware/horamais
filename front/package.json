@@ -39,7 +39,7 @@
     "docxtemplater": "^3.71.1",
     "file-saver": "^2.0.5",
     "front": "file:",
-    "glob": "^14.0.6",
+    "glob": "^14.0.7",
     "js-cookie": "^3.0.8",
     "jsonwebtoken": "^9.0.3",
     "jwt-decode": "^4.0.0",
