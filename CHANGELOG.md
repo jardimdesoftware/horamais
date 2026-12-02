@@ -14,6 +14,10 @@ para o histórico completo. O procedimento de atualização está em
 
 ### Correções
 
+- **Frontend:** restaura a abertura dos detalhes do curso e dos demais botões
+  que funcionam como links, preservando o texto e os ícones sem interromper
+  a renderização da página
+  ([#548](https://github.com/jardimdesoftware/horamais/pull/548)).
 - **Backend e frontend:** dependências atualizadas em conjunto, com AutoMapper
   e Entity Framework alinhados entre projetos e versões compatíveis com .NET 8,
   TypeScript 6 e os plugins de lint existentes. Os PRs de dependências sobrepostos
@@ -25,6 +29,10 @@ para o histórico completo. O procedimento de atualização está em
 
 ### Segurança
 
+- **Backend:** biblioteca de configuração alinhada à versão 10.0.15 para
+  remover do grafo da API dependências antigas de HTTP e expressões regulares
+  trazidas pelo .NET Standard 1.6.1
+  ([#548](https://github.com/jardimdesoftware/horamais/pull/548)).
 - **Backend:** pacotes do Alpine atualizados na imagem de produção para
   corrigir a vulnerabilidade alta do OpenSSL detectada pelo Trivy
   ([#546](https://github.com/jardimdesoftware/horamais/pull/546)).
