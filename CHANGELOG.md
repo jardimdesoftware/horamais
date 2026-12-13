@@ -12,7 +12,22 @@ para o histórico completo. O procedimento de atualização está em
 
 ## Não lançado
 
+### Adições
+
+- **Backend e infraestrutura:** exportação opcional de métricas, logs técnicos
+  e traces HTTP para OpenObserve, Portainer restrito ao loopback e ensaio k6
+  em ambiente descartável, com procedimentos de operação e limites documentados
+  ([#556](https://github.com/jardimdesoftware/horamais/issues/556)).
+
 ### Correções
+
+- **CI/CD:** publica a revisão de merge uma vez por push na main, preserva o
+  tipo da PR e vincula a release ao commit efetivamente construído. Evita
+  cancelamentos provocados pela duplicação dos eventos de merge.
+- **Frontend:** preserva o dia dos certificados nas telas de aluno e coordenação,
+  completa o FAQ, identifica o menu da conta para leitores de tela e adiciona
+  a página de acesso não permitido
+  ([#556](https://github.com/jardimdesoftware/horamais/issues/556)).
 
 - **Frontend:** restaura a abertura dos detalhes do curso e dos demais botões
   que funcionam como links, preservando o texto e os ícones sem interromper

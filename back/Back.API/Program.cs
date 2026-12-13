@@ -44,6 +44,7 @@ builder.Host.UseSerilog((context, services, loggerConfig) =>
             outputTemplate: "{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz} [{Level:u3}] {SourceContext}{NewLine}    {Message:lj}{NewLine}{Exception}");
 });
 
+builder.AddOperationalTelemetry();
 builder.Services.AddControllers();
 builder.Services.AddScoped<ResourceAuthorizationService>();
 builder.Services.AddRateLimiter(options =>
@@ -192,6 +193,7 @@ app.UseForwardedHeaders();
 app.UseSerilogRequestLogging();
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 app.UseRouting();
+app.UseMiddleware<OperationalTelemetryMiddleware>();
 app.UseCors(CorsConfig.PolicyName);
 app.UseRateLimiter();
 app.UseSwagger();

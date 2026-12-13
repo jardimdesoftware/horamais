@@ -13,7 +13,6 @@ on:
       - synchronize
       - reopened
       - ready_for_review
-      - closed
     paths:
       - "back/**"
       - ".github/workflows/**"
@@ -23,6 +22,7 @@ on:
       - "docker-compose.yml"
       - "garage.toml"
       - "scripts/garage/**"
+      - "scripts/release/**"
 
   workflow_dispatch:
     inputs:
@@ -70,6 +70,7 @@ jobs:
     if: github.event_name != 'pull_request' || github.event.action != 'closed' || github.event.pull_request.merged == true
     permissions:
       contents: write
+      pull-requests: read
     outputs:
       created_tag: ${{ steps.created_tag.outputs.created_tag }}
       change_type: ${{ steps.created_tag.outputs.change_type }}
@@ -80,36 +81,24 @@ jobs:
       - name: Install GitHub CLI
         run: sudo apt-get install -y gh
 
-      - name: Write PR body and log context
+      - name: Read PR associated with the published revision
         env:
           PR_BODY: ${{ github.event.pull_request.body }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          echo "Event: ${{ github.event_name }}"
-          echo "PR merged: ${{ github.event.pull_request.merged }}"
-          printf '%s' "$PR_BODY" > body.txt
-          echo "--- PR body ---"
-          cat body.txt
-          echo "--- end ---"
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" \
+              --jq '[.[] | select(.merged_at != null and .merge_commit_sha == env.GITHUB_SHA)] | first | .body // ""' > body.txt
+          else
+            printf '%s' "$PR_BODY" > body.txt
+          fi
 
       - name: Extract type of change from PR
         id: change_type
-        if: github.event.pull_request.merged == true
+        if: github.event_name == 'push'
         run: |
-          change_type=""
-          if grep -qiE "\[x\]\s*\`?novo-marco\`?" body.txt; then
-            change_type="novo-marco"
-          elif grep -qiE "\[x\]\s*\`?nova-feature\`?" body.txt; then
-            change_type="nova-feature"
-          elif grep -qiE "\[x\]\s*\`?bug-fix\`?" body.txt; then
-            change_type="bug-fix"
-          elif grep -qiE "\[x\]\s*\`?outros\`?" body.txt; then
-            change_type="outros"
-          else
-            echo "Nenhuma opção marcada corretamente no corpo do PR. Conteúdo:"
-            cat body.txt
-            exit 1
-          fi
-          echo "Tipo detectado: $change_type"
+          node --test scripts/release/*.test.mjs
+          change_type=$(node scripts/release/change-type.mjs body.txt)
           echo "change_type=$change_type" >> "$GITHUB_OUTPUT"
 
       - name: Get the last release tag
@@ -135,7 +124,7 @@ jobs:
           if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
             change_type="${{ github.event.inputs.change_type }}"
           elif [[ "${{ github.event_name }}" == "push" ]]; then
-            change_type="outros"
+            change_type="${{ steps.change_type.outputs.change_type }}"
           else
             change_type="${{ steps.change_type.outputs.change_type }}"
           fi
@@ -235,7 +224,7 @@ jobs:
             REVISION=${{ github.sha }}
             BUILDTIME=${{ steps.image.outputs.built_at }}
           cache-from: type=gha,scope=backend-${{ matrix.arch }}
-          cache-to: type=gha,mode=max,scope=backend-${{ matrix.arch }}
+          cache-to: type=gha,mode=max,scope=backend-${{ matrix.arch }},ignore-error=true
 
       - name: Verify image architecture
         env:
@@ -404,6 +393,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ env.CREATED_TAG }}
+          target_commitish: ${{ github.sha }}
           name: Release ${{ env.CREATED_TAG }}
           generate_release_notes: true
           body: |

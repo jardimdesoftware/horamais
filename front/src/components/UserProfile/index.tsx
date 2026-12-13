@@ -37,7 +37,12 @@ export default function UserProfile({ user, onLogout }: UserProfileProps) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="default" className="rounded-full">
+        <Button
+          variant="ghost"
+          size="default"
+          className="rounded-full"
+          aria-label="Abrir menu da conta"
+        >
           <CircleUserRound className="h-6 w-6" />
         </Button>
       </DropdownMenuTrigger>

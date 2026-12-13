@@ -27,6 +27,7 @@ import {
 import { CERTIFICADOS_ATUALIZADOS_EVENT } from '@/hooks/useCertificadoNotificacoes';
 import { useLoadingOverlay } from '@/hooks/useLoadingOverlay';
 import { extractApiError } from '@/lib/apiError';
+import { formatCalendarDateRange } from '@/lib/calendarDate';
 import {
   listarCertificadosPorCurso,
   baixarAnexoCertificado,
@@ -58,22 +59,6 @@ const StatusIcon: React.FC<{ status: StatusCertificado }> = ({ status }) => {
     default:
       return null;
   }
-};
-
-const formatarData = (inicio: string, fim: string): string => {
-  const dataInicio = new Date(inicio);
-  const dataFim = new Date(fim);
-
-  const options: Intl.DateTimeFormatOptions = {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric'
-  };
-
-  const inicioFmt = dataInicio.toLocaleDateString('pt-BR', options);
-  const fimFmt = dataFim.toLocaleDateString('pt-BR', options);
-
-  return inicioFmt === fimFmt ? inicioFmt : `${inicioFmt} a ${fimFmt}`;
 };
 
 interface RejectFormData {
@@ -370,7 +355,7 @@ export default function ValidacaoCertificadosPage() {
                 category={certificadoSelecionado.categoria}
                 description={certificadoSelecionado.tituloAtividade}
                 location={certificadoSelecionado.local}
-                date={formatarData(
+                date={formatCalendarDateRange(
                   certificadoSelecionado.dataInicio,
                   certificadoSelecionado.dataFim
                 )}

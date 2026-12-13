@@ -2,6 +2,8 @@
 
 import { FaBuilding, FaClock, FaCalendarAlt, FaDownload } from 'react-icons/fa';
 
+import { formatCalendarDate } from '@/lib/calendarDate';
+
 interface Certificate {
   id: string;
   title: string;
@@ -48,17 +50,6 @@ export default function ViewCertificate({
     }
   };
 
-  const formatDate = (dateString: string) => {
-    if (!dateString) {
-      return 'Data indisponivel';
-    }
-    const date = new Date(dateString);
-    if (Number.isNaN(date.getTime())) {
-      return 'Data indisponivel';
-    }
-    return date.toLocaleDateString('pt-BR');
-  };
-
   return (
     <div className="bg-white rounded-lg p-4 shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
       <div className="flex flex-col gap-4">
@@ -89,7 +80,8 @@ export default function ViewCertificate({
           <div className="flex items-center gap-2 text-gray-600">
             <FaCalendarAlt className="text-blue-600" />
             <span>
-              {formatDate(certificate.date)} - {formatDate(certificate.dateEnd)}
+              {formatCalendarDate(certificate.date)} -{' '}
+              {formatCalendarDate(certificate.dateEnd)}
             </span>
           </div>
         </div>
