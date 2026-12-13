@@ -13,22 +13,31 @@ e o [guia de contribuição](CONTRIBUTING.md#atualização-do-changelog).
 
 ## Não lançado
 
+### Correções
+
+- **Backend:** tratamento de falhas e apontamentos de Code Quality em validação
+  na [PR #560](https://github.com/jardimdesoftware/horamais/pull/560).
+- **Documentação:** reconcilia releases e imagens históricas, publica baseline
+  de cobertura e corrige links do README e convenções de autoria
+  ([#556](https://github.com/jardimdesoftware/horamais/issues/556)).
+
+## [1.0.22](https://github.com/jardimdesoftware/horamais/releases/tag/1.0.22) — 2026-12-13
+
 ### Adições
 
-- **Backend e infraestrutura:** exportação opcional de métricas, logs técnicos
-  e traces para OpenObserve, Portainer privado e ensaio k6 descartável
-  ([#559](https://github.com/jardimdesoftware/horamais/pull/559)).
+- **Backend e infraestrutura:** métricas, logs técnicos e traces no OpenObserve,
+  Portainer privado e ensaio k6 descartável
+  ([#559](https://github.com/jardimdesoftware/horamais/pull/559)). A ingestão dos
+  três sinais e o acesso administrativo restrito foram verificados na VM.
 
 ### Correções
 
 - **CI/CD:** remove publicação duplicada por PR fechada, preserva o tipo da PR,
-  vincula a release ao commit construído e tolera falha somente na gravação de cache
-  ([#559](https://github.com/jardimdesoftware/horamais/pull/559)).
+  vincula a release ao commit construído e tolera falha somente na gravação de cache.
 - **Frontend:** preserva o dia dos certificados, completa o FAQ, identifica o
-  menu da conta e adiciona a página de acesso não permitido
-  ([#559](https://github.com/jardimdesoftware/horamais/pull/559)).
-- **Documentação:** reconcilia releases e imagens históricas e corrige links
-  do README para o repositório atual ([#556](https://github.com/jardimdesoftware/horamais/issues/556)).
+  menu da conta e adiciona a página de acesso não permitido (#559).
+- **Publicação:** tag Git, imagens backend/frontend nas duas arquiteturas e VM
+  conferidas na revisão `eb96a6c2`; HTTPS 200 e serviços saudáveis.
 
 ## [1.0.21](https://github.com/jardimdesoftware/horamais/releases/tag/1.0.21) — 2026-12-13
 

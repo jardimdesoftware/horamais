@@ -37,6 +37,10 @@ uma nova porcentagem de cobertura. Os 21 testes do frontend também não medem
 a cobertura de todas as páginas; o carregamento via transpile/VM de algumas
 suítes exige cuidado antes de ativar instrumentação de cobertura no Jest.
 
+A PR #560 amplia os testes dos limites de exceção e lembretes. Novos testes
+não alteram este badge: é necessária uma nova execução de cobertura para
+publicar porcentagens da revisão seguinte.
+
 Prioridades: fluxos completos de turma/aluno/certificado; autorização entre
 cursos; aprovação/reprovação e limites de horas; falhas em anexos/persistência;
 revogação de acesso. Implementar um gate obrigatório de 90% sem atingir a meta

@@ -7,6 +7,7 @@ com as imagens; os resultados abaixo registram o estado observado.
 
 | Release | Commit Git | Revisão backend | Revisão frontend | Resultado |
 |---|---|---|---|---|
+| [1.0.22](https://github.com/jardimdesoftware/horamais/releases/tag/1.0.22) | `eb96a6c2` | eb96a6c2 | eb96a6c2 | Ambas conferem (AMD64/ARM64); revisão implantada na VM |
 | [1.0.21](https://github.com/jardimdesoftware/horamais/releases/tag/1.0.21) | `60fcf5ba` | d1ff3117 | d1ff3117 | Divergência de revisão |
 | [1.0.20](https://github.com/jardimdesoftware/horamais/releases/tag/1.0.20) | `d1ff3117` | 510beed2 | 510beed2 | Divergência de revisão |
 | [1.0.19](https://github.com/jardimdesoftware/horamais/releases/tag/1.0.19) | `82ac4e23` | 82ac4e23 | 82ac4e23 | Ambas conferem (AMD64/ARM64) |
