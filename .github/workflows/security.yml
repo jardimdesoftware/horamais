@@ -19,6 +19,8 @@ jobs:
           node-version: '22'
       - name: Test security gate policy
         run: node --test scripts/security/*.test.mjs
+      - name: Reject private keys in tracked files
+        run: node scripts/security/secrets.mjs
       - name: Scan C# and TypeScript with Semgrep
         run: |
           mkdir -p artifacts/security
