@@ -77,5 +77,6 @@ appsettings.*.json
 # Estado gerenciado pelo Certbot: contas ACME, certificados e chaves privadas.
 nginx/certbot/certbot-data/
 .deploy/
+.operations/
 coverage/
 **/coverage/

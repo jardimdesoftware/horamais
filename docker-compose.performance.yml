@@ -1,0 +1,11 @@
+# Sobreposição da stack descartável: somente dados sintéticos, sem volumes da VM.
+services:
+  backend:
+    ports: ['127.0.0.1:15010:5000']
+    env_file: .operations/telemetry.env
+    networks: [scan, telemetry]
+
+networks:
+  telemetry:
+    external: true
+    name: ${APP_DOCKER_NETWORK:-horamais_rede-back-dev}

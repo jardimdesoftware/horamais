@@ -1,0 +1,35 @@
+name: Validate operations tooling
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - docker-compose.operations.yml
+      - docker-compose.performance.yml
+      - scripts/operations/**
+      - scripts/performance/**
+      - .github/workflows/operations.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check shell syntax
+        run: bash -n scripts/operations/install.sh scripts/performance/run.sh
+      - name: Check private ports and resource limits
+        env:
+          ZO_ROOT_USER_EMAIL: fixture@example.invalid
+          ZO_ROOT_USER_PASSWORD: Fixture-Only-123!
+          PORTAINER_PASSWORD_FILE: /tmp/portainer-fixture-password
+        run: |
+          printf '%s' 'Fixture-Only-123!' > "$PORTAINER_PASSWORD_FILE"
+          docker compose -f docker-compose.operations.yml config --format json | jq -e '
+            [.services[] | (.ports | all(.host_ip == "127.0.0.1")) and
+              (.mem_limit > 0) and (.cpus > 0)] | all'
+      - name: Check k6 scenario syntax
+        run: docker run --rm -v "$PWD/scripts/performance:/scripts:ro" grafana/k6:2.4.0 inspect /scripts/read-api.js

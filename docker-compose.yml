@@ -31,6 +31,8 @@ services:
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
       - ASPNETCORE_URLS=http://+:5000
+      - OTEL_EXPORTER_OTLP_ENDPOINT=${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+      - OTEL_EXPORTER_OTLP_HEADERS=${OTEL_EXPORTER_OTLP_HEADERS:-}
       - ConnectionStrings__DefaultConnection=${DATABASE_URL}
       - JWT__Key=${JWT__Key}
       - JWT__Issuer=${JWT__Issuer}

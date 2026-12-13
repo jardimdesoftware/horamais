@@ -16,25 +16,25 @@ const faqData: FAQItem[] = [
     id: 'contabilizacao-horas',
     question: 'Como são contabilizadas as horas?',
     answer:
-      'Aqui você pode detalhar como as horas são contabilizadas. Por exemplo, mencione os critérios, a validação e o sistema utilizado.'
+      'As horas são contabilizadas após a aprovação do certificado pela coordenação, considerando a carga validada e os limites da atividade e do curso. Acompanhe os totais de atividades complementares e de extensão no seu painel.'
   },
   {
     id: 'atividades-aceitas',
     question: 'Quais atividades são aceitas?',
     answer:
-      'Liste e descreva os tipos de atividades que são válidas para a contabilização de horas complementares. Ex: workshops, cursos, palestras, projetos de extensão, etc.'
+      'Consulte as atividades e categorias disponíveis no formulário de envio. Escolha a opção correspondente ao seu comprovante. Se não encontrar uma atividade adequada, procure a coordenação antes de enviar.'
   },
   {
     id: 'prazo-envio-certificados',
     question: 'Qual o prazo para envio de certificados?',
     answer:
-      'Informe o prazo limite para que os alunos enviem os certificados das atividades realizadas.'
+      'Confirme os prazos acadêmicos com a coordenação do seu curso. Ao enviar, selecione o período letivo da atividade entre as opções disponíveis e confira as datas do comprovante.'
   },
   {
     id: 'status-certificado-aprovado',
     question: 'Como saber se meu certificado foi aprovado?',
     answer:
-      'Explique o processo de notificação ou como o aluno pode consultar o status de aprovação do certificado enviado.'
+      'Abra Meus certificados e consulte o status: Pendente, Aprovado ou Reprovado. Nos detalhes de um certificado reprovado, confira a justificativa da coordenação. O painel de horas é atualizado conforme os certificados aprovados.'
   }
 ];
 
