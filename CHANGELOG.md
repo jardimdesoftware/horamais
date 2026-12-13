@@ -29,6 +29,11 @@ para o histórico completo. O procedimento de atualização está em
 
 ### Segurança
 
+- **Infraestrutura:** retira o estado privado do Certbot do Git e bloqueia
+  chaves PEM/JWK no CI. A conta ACME antiga exposta foi desativada; a conta e
+  o certificado atuais da produção foram preservados
+  ([#556](https://github.com/jardimdesoftware/horamais/issues/556)).
+
 - **Backend:** biblioteca de configuração alinhada à versão 10.0.15 para
   remover do grafo da API dependências antigas de HTTP e expressões regulares
   trazidas pelo .NET Standard 1.6.1

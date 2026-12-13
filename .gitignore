@@ -73,3 +73,9 @@ appsettings.*.json
 **/docker-compose.override.yml
 
 .env.deploy/
+
+# Estado gerenciado pelo Certbot: contas ACME, certificados e chaves privadas.
+nginx/certbot/certbot-data/
+.deploy/
+coverage/
+**/coverage/
