@@ -1,4 +1,5 @@
 using Back.Application.Interfaces;
+using Back.Application.Exceptions;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
 using MimeKit;
@@ -6,6 +7,8 @@ using MailKit.Net.Smtp;
 using MailKit.Security;
 using System;
 using System.Threading.Tasks;
+using System.IO;
+using System.Net.Sockets;
 
 namespace Back.Infrastructure.Services
 {
@@ -48,18 +51,20 @@ namespace Back.Infrastructure.Services
 
             using var client = new SmtpClient();
             
-            // Connect to the SMTP server
-            await client.ConnectAsync(smtp, porta, localSmtp ? SecureSocketOptions.None : SecureSocketOptions.StartTls);
-            
-            // Authenticate using the app password
-            if (!localSmtp)
-                await client.AuthenticateAsync(remetente, senha!);
-            
-            // Send the email
-            await client.SendAsync(mimeMessage);
-            
-            // Disconnect
-            await client.DisconnectAsync(true);
+            try
+            {
+                await client.ConnectAsync(smtp, porta, localSmtp ? SecureSocketOptions.None : SecureSocketOptions.StartTls);
+                if (!localSmtp)
+                    await client.AuthenticateAsync(remetente, senha!);
+                await client.SendAsync(mimeMessage);
+                await client.DisconnectAsync(true);
+            }
+            catch (Exception ex) when (ex is IOException or SocketException or
+                MailKit.CommandException or MailKit.ProtocolException or
+                MailKit.Security.AuthenticationException or SslHandshakeException or TimeoutException)
+            {
+                throw new EmailDeliveryException(ex);
+            }
         }
     }
 }

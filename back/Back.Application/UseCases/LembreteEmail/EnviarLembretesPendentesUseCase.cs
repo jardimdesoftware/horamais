@@ -1,5 +1,8 @@
 using Back.Application.Interfaces;
+using Back.Application.Exceptions;
 using Back.Application.Interfaces.Repositories;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 using Back.Domain.Entities.Atividade;
 using System;
 using System.Collections.Generic;
@@ -26,19 +29,22 @@ public class EnviarLembretesPendentesUseCase
     private readonly ILimiteHorasAlunoRepository _limiteRepo;
     private readonly IEmailService _emailService;
     private readonly IEmailTemplateService _templateService;
+    private readonly ILogger<EnviarLembretesPendentesUseCase> _logger;
 
     public EnviarLembretesPendentesUseCase(
         ILembreteEmailRepository lembreteRepo,
         IAlunoRepository alunoRepo,
         ILimiteHorasAlunoRepository limiteRepo,
         IEmailService emailService,
-        IEmailTemplateService templateService)
+        IEmailTemplateService templateService,
+        ILogger<EnviarLembretesPendentesUseCase>? logger = null)
     {
         _lembreteRepo = lembreteRepo;
         _alunoRepo = alunoRepo;
         _limiteRepo = limiteRepo;
         _emailService = emailService;
         _templateService = templateService;
+        _logger = logger ?? NullLogger<EnviarLembretesPendentesUseCase>.Instance;
     }
 
     /// <returns>Quantidade de e-mails enviados com sucesso.</returns>
@@ -75,9 +81,11 @@ public class EnviarLembretesPendentesUseCase
                         await _emailService.EnviarEmailAsync(aluno.Email!, Assunto, corpo);
                         enviados++;
                     }
-                    catch
+                    catch (EmailDeliveryException ex)
                     {
-                        // Falha no envio para um aluno não deve interromper os demais.
+                        // Transporte pode falhar por destinatário; erros de configuração,
+                        // cancelamento e programação devem chegar ao worker/chamador.
+                        _logger.LogWarning(ex, "Falha de transporte ao enviar lembrete de pendência.");
                     }
                 }
 

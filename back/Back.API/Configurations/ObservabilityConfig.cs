@@ -84,8 +84,8 @@ public sealed class SafeHttpTraceProcessor : BaseProcessor<Activity>
 
     public override void OnEnd(Activity activity)
     {
-        foreach (var tag in activity.TagObjects.ToArray())
-            if (!AllowedTags.Contains(tag.Key)) activity.SetTag(tag.Key, null);
+        foreach (var tag in activity.TagObjects.Where(tag => !AllowedTags.Contains(tag.Key)).ToArray())
+            activity.SetTag(tag.Key, null);
         activity.DisplayName = activity.GetTagItem("http.route") is string route
             ? $"{activity.GetTagItem("http.request.method")} {route}"
             : "HTTP request";

@@ -21,6 +21,12 @@ para o histórico completo. O procedimento de atualização está em
 
 ### Correções
 
+- **Backend:** diferencia token Google inválido de falha no provedor e falha
+  de transporte SMTP de erros de configuração/programação. Cancelamento,
+  falta de memória e respostas já iniciadas são propagados aos limites corretos;
+  falhas individuais de envio ganham diagnóstico estruturado
+  ([#556](https://github.com/jardimdesoftware/horamais/issues/556)).
+
 - **CI/CD:** publica a revisão de merge uma vez por push na main, preserva o
   tipo da PR e vincula a release ao commit efetivamente construído. Evita
   cancelamentos provocados pela duplicação dos eventos de merge.

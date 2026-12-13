@@ -35,7 +35,7 @@ probe_time = int(time.time() * 1e6)
 marker = 'qa_private_' + uuid.uuid4().hex
 urllib.request.urlopen(args.backend.rstrip('/') + '/health?telemetry_probe=' + marker, timeout=15).close()
 summary = {}
-for attempt in range(5):
+for _ in range(5):
     time.sleep(6)
     for signal in ('logs', 'traces'):
         query = {'query': {'sql': 'SELECT * FROM "default" ORDER BY _timestamp DESC',
