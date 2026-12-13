@@ -5,101 +5,82 @@ America/Sao_Paulo. As tags são preservadas como publicadas no GitHub; frontend
 e backend têm workflows próprios, portanto uma release não garante que ambos
 os componentes tenham recebido uma nova imagem. Cada item identifica seu escopo.
 
-Este histórico inicial resume as cinco releases mais recentes na data de sua
-criação. Consulte as [releases anteriores](https://github.com/jardimdesoftware/horamais/releases)
-para o histórico completo. O procedimento de atualização está em
-[CONTRIBUTING.md](CONTRIBUTING.md#atualização-do-changelog).
+O histórico foi reconciliado em 13/12/2026 com as notas de release e os
+metadados das imagens AMD64/ARM64. A [auditoria de releases](docs/auditoria-releases.md)
+registra duas imagens ausentes e divergências entre tags Git e imagens em
+1.0.20/1.0.21. Consulte as [releases anteriores](https://github.com/jardimdesoftware/horamais/releases)
+e o [guia de contribuição](CONTRIBUTING.md#atualização-do-changelog).
 
 ## Não lançado
 
 ### Adições
 
 - **Backend e infraestrutura:** exportação opcional de métricas, logs técnicos
-  e traces HTTP para OpenObserve, Portainer restrito ao loopback e ensaio k6
-  em ambiente descartável, com procedimentos de operação e limites documentados
-  ([#556](https://github.com/jardimdesoftware/horamais/issues/556)).
+  e traces para OpenObserve, Portainer privado e ensaio k6 descartável
+  ([#559](https://github.com/jardimdesoftware/horamais/pull/559)).
 
 ### Correções
 
-- **CI/CD:** publica a revisão de merge uma vez por push na main, preserva o
-  tipo da PR e vincula a release ao commit efetivamente construído. Evita
-  cancelamentos provocados pela duplicação dos eventos de merge.
-- **Frontend:** preserva o dia dos certificados nas telas de aluno e coordenação,
-  completa o FAQ, identifica o menu da conta para leitores de tela e adiciona
-  a página de acesso não permitido
-  ([#556](https://github.com/jardimdesoftware/horamais/issues/556)).
+- **CI/CD:** remove publicação duplicada por PR fechada, preserva o tipo da PR,
+  vincula a release ao commit construído e tolera falha somente na gravação de cache
+  ([#559](https://github.com/jardimdesoftware/horamais/pull/559)).
+- **Frontend:** preserva o dia dos certificados, completa o FAQ, identifica o
+  menu da conta e adiciona a página de acesso não permitido
+  ([#559](https://github.com/jardimdesoftware/horamais/pull/559)).
+- **Documentação:** reconcilia releases e imagens históricas e corrige links
+  do README para o repositório atual ([#556](https://github.com/jardimdesoftware/horamais/issues/556)).
 
-- **Frontend:** restaura a abertura dos detalhes do curso e dos demais botões
-  que funcionam como links, preservando o texto e os ícones sem interromper
-  a renderização da página
-  ([#548](https://github.com/jardimdesoftware/horamais/pull/548)).
-- **Backend e frontend:** dependências atualizadas em conjunto, com AutoMapper
-  e Entity Framework alinhados entre projetos e versões compatíveis com .NET 8,
-  TypeScript 6 e os plugins de lint existentes. Os PRs de dependências sobrepostos
-  foram consolidados para evitar conflitos de versão
-  ([#546](https://github.com/jardimdesoftware/horamais/pull/546)).
-- **CI/CD:** o build do frontend usa uma URL local de validação, permitindo
-  validar PRs do Dependabot sem secrets de produção. Os workflows executam os
-  testes do frontend e do backend antes de construir as imagens.
-
-### Segurança
-
-- **Infraestrutura:** retira o estado privado do Certbot do Git e bloqueia
-  chaves PEM/JWK no CI. A conta ACME antiga exposta foi desativada; a conta e
-  o certificado atuais da produção foram preservados
-  ([#556](https://github.com/jardimdesoftware/horamais/issues/556)).
-
-- **Backend:** biblioteca de configuração alinhada à versão 10.0.15 para
-  remover do grafo da API dependências antigas de HTTP e expressões regulares
-  trazidas pelo .NET Standard 1.6.1
-  ([#548](https://github.com/jardimdesoftware/horamais/pull/548)).
-- **Backend:** pacotes do Alpine atualizados na imagem de produção para
-  corrigir a vulnerabilidade alta do OpenSSL detectada pelo Trivy
-  ([#546](https://github.com/jardimdesoftware/horamais/pull/546)).
-- **Frontend:** `cross-spawn` atualizado para 7.1.2 nas ferramentas de
-  desenvolvimento, corrigindo o alerta crítico da dependência
-  ([#546](https://github.com/jardimdesoftware/horamais/pull/546)).
-- **Backend:** `System.Security.Cryptography.Xml` atualizado para 10.0.13,
-  corrigindo os achados altos do Trivy durante a validação da administração
-  de usuários ([#504](https://github.com/jardimdesoftware/horamais/issues/504)).
-- **CI/CD:** gates de SAST e DAST antes da publicação e bloqueio de
-  vulnerabilidades HIGH/CRITICAL pelo Trivy em AMD64 e ARM64, incluindo achados
-  sem correção disponível ([#481](https://github.com/jardimdesoftware/horamais/issues/481)).
-- **Backend:** rota legada de cadastro de aluno por senha removida, eliminando
-  o aviso de antiforgery sem exceção no SAST
-  ([#491](https://github.com/jardimdesoftware/horamais/issues/491)).
-- **Frontend:** dependências `sharp` e `source-map-js` atualizadas e npm removido
-  da imagem de produção para tratar os seis achados altos do Trivy
-  ([#490](https://github.com/jardimdesoftware/horamais/issues/490)).
-- **Backend:** runtime migrado da imagem Debian para a variante oficial Alpine
-  com ICU e dados de fuso horário para eliminar os achados altos/críticos da
-  imagem-base ([#489](https://github.com/jardimdesoftware/horamais/issues/489)).
-- **Backend e frontend:** processos das imagens finais executados sem root,
-  com migração das permissões do volume de chaves do backend
-  ([#488](https://github.com/jardimdesoftware/horamais/issues/488)).
-
-### Adições
-
-- **Backend e frontend:** administração de contas e atribuição direta de
-  coordenadores, inclusive antes do primeiro acesso com Google
-  ([#504](https://github.com/jardimdesoftware/horamais/issues/504)).
-- **Deploy:** orquestração automática da stack na VM após aprovação de ambos
-  os workflows de produção, com imagens fixadas por digest, verificação de
-  saúde e rollback em falha; a VM consulta a `main` por um timer
-  ([#483](https://github.com/jardimdesoftware/horamais/issues/483)).
-- **Armazenamento:** Garage substitui MinIO nos ambientes de produção e
-  desenvolvimento, com bucket persistente e credencial própria da aplicação.
-  Os objetos antigos do MinIO são descartados no corte
-  ([#479](https://github.com/jardimdesoftware/horamais/issues/479)).
-
-- **Documentação:** histórico de mudanças e orientações para atualizá-lo a cada
-  contribuição e release ([#482](https://github.com/jardimdesoftware/horamais/issues/482)).
+## [1.0.21](https://github.com/jardimdesoftware/horamais/releases/tag/1.0.21) — 2026-12-13
 
 ### Alterações
 
-- **Backend e frontend:** entrada somente com Google institucional; formulários
-  e endpoints legados de senha e convite deixam de atender no ambiente normal
-  ([#504](https://github.com/jardimdesoftware/horamais/issues/504)).
+- **Frontend:** as imagens publicadas contêm a atualização consolidada da
+  PR [#555](https://github.com/jardimdesoftware/horamais/pull/555), na revisão `d1ff311`.
+  A tag Git aponta para `60fcf5b`; as notas automáticas incluem #557/#558,
+  que ainda não estavam nessas imagens. Veja a auditoria.
+
+### Segurança
+
+- **Repositório e VM:** estado privado do Certbot retirado do Git e scanner
+  de chaves no CI ([#558](https://github.com/jardimdesoftware/horamais/pull/558)).
+  A conta ACME exposta foi desativada em 13/12; a conta atual e HTTPS foram preservados.
+  Essa correção do repositório não prova que as imagens 1.0.21 contenham o commit da tag.
+
+## [1.0.20](https://github.com/jardimdesoftware/horamais/releases/tag/1.0.20) — 2026-12-13
+
+### Alterações
+
+- **Backend:** atualização de dez dependências, com validação em .NET 8
+  ([#554](https://github.com/jardimdesoftware/horamais/pull/554)). Ambas as imagens
+  apontam para `510beed`, anterior à PR #555. A tag Git aponta para `d1ff311`;
+  a atualização do frontend citada nas notas automáticas chegou às imagens 1.0.21.
+
+## [1.0.19](https://github.com/jardimdesoftware/horamais/releases/tag/1.0.19) — 2026-12-01
+
+### Correções
+
+- **Frontend:** restaura detalhes de curso e botões usados como links
+  ([#548](https://github.com/jardimdesoftware/horamais/pull/548)); atualiza dependências
+  ([#550](https://github.com/jardimdesoftware/horamais/pull/550)).
+
+### Segurança
+
+- **Backend:** biblioteca de configuração alinhada à versão 10.0.15 para retirar
+  dependências antigas de HTTP e expressões regulares do grafo da API (#548).
+
+## [1.0.18](https://github.com/jardimdesoftware/horamais/releases/tag/1.0.18) — 2026-12-01
+
+### Correções
+
+- **Backend e frontend:** consolida dependências, alinhando AutoMapper/Entity
+  Framework e compatibilidade com .NET 8, TypeScript 6 e ESLint
+  ([#546](https://github.com/jardimdesoftware/horamais/pull/546)).
+- **CI/CD:** testes executados antes das imagens; build de PR sem secrets de produção.
+
+### Segurança
+
+- **Backend:** atualiza pacotes Alpine para corrigir o achado alto de OpenSSL.
+- **Frontend:** atualiza cross-spawn para corrigir o alerta crítico (#546).
 
 ## [1.0.17](https://github.com/jardimdesoftware/horamais/releases/tag/1.0.17) — 2026-11-07
 
@@ -125,6 +106,85 @@ para o histórico completo. O procedimento de atualização está em
 - **Backend:** interface interativa do Swagger restrita ao desenvolvimento.
   O esquema OpenAPI continua disponível em produção
   ([#523](https://github.com/jardimdesoftware/horamais/issues/523)).
+
+## [1.0.15](https://github.com/jardimdesoftware/horamais/releases/tag/1.0.15) — 2026-10-18
+
+### Adições
+
+- **Backend e frontend:** administração de contas e atribuição direta de
+  coordenadores, inclusive antes do primeiro login Google
+  ([#506](https://github.com/jardimdesoftware/horamais/pull/506), issue #504).
+
+### Alterações
+
+- **Backend e frontend:** entrada institucional por Google; fluxos legados de
+  senha e convite restritos aos testes de compatibilidade.
+
+### Segurança
+
+- **Backend:** System.Security.Cryptography.Xml atualizado para 10.0.13,
+  corrigindo os achados altos identificados durante a validação.
+
+## [1.0.14](https://github.com/jardimdesoftware/horamais/releases/tag/1.0.14) — 2026-10-18
+
+### Adições
+
+- **Infraestrutura:** deploy automático na VM por digest, com healthcheck e
+  rollback após aprovação dos dois componentes
+  ([#499](https://github.com/jardimdesoftware/horamais/pull/499), issue #483).
+  A imagem frontend foi localizada; o manifest backend 1.0.14 está indisponível.
+
+## [1.0.13](https://github.com/jardimdesoftware/horamais/releases/tag/1.0.13) — 2026-10-11
+
+### Alterações
+
+- **Armazenamento:** Garage substitui MinIO, com bucket persistente e credencial
+  própria; os objetos antigos são descartados no corte
+  ([#498](https://github.com/jardimdesoftware/horamais/pull/498), issue #479).
+
+## [1.0.12](https://github.com/jardimdesoftware/horamais/releases/tag/1.0.12) — 2026-10-11
+
+### Segurança
+
+- **CI/CD:** gates SAST/DAST e bloqueio HIGH/CRITICAL do Trivy em AMD64 e ARM64,
+  incluindo achados sem correção disponível
+  ([#487](https://github.com/jardimdesoftware/horamais/pull/487), issue #481).
+
+## [1.0.11](https://github.com/jardimdesoftware/horamais/releases/tag/1.0.11) — 2026-10-11
+
+### Segurança
+
+- **Backend:** remove cadastro legado de aluno por senha, eliminando o aviso
+  de antiforgery sem exceção no SAST
+  ([#495](https://github.com/jardimdesoftware/horamais/pull/495), issue #491).
+
+## [1.0.10](https://github.com/jardimdesoftware/horamais/releases/tag/1.0.10) — 2026-10-11
+
+### Segurança
+
+- **Frontend:** atualiza sharp/source-map-js e remove npm da imagem final para
+  tratar os achados altos do Trivy
+  ([#494](https://github.com/jardimdesoftware/horamais/pull/494), issue #490).
+
+## [1.0.9](https://github.com/jardimdesoftware/horamais/releases/tag/1.0.9) — 2026-10-11
+
+### Segurança
+
+- **Backend:** migra runtime para Alpine com ICU e dados de fuso para tratar
+  vulnerabilidades da imagem-base
+  ([#493](https://github.com/jardimdesoftware/horamais/pull/493), issue #489).
+
+## [1.0.8](https://github.com/jardimdesoftware/horamais/releases/tag/1.0.8) — 2026-10-10
+
+### Adições
+
+- **Documentação:** CHANGELOG e guia de contribuição
+  ([#484](https://github.com/jardimdesoftware/horamais/pull/484), issue #482).
+
+### Segurança
+
+- **Backend e frontend:** processos finais sem root, com migração das permissões
+  do volume de chaves ([#492](https://github.com/jardimdesoftware/horamais/pull/492), issue #488).
 
 ## [1.0.7](https://github.com/jardimdesoftware/horamais/releases/tag/1.0.7) — 2026-10-06
 
