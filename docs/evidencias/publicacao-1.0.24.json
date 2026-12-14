@@ -1,0 +1,27 @@
+{
+  "verified_on": "2026-12-14",
+  "release": "1.0.24",
+  "published_at_utc": "2026-12-14T04:21:13Z",
+  "git_tag_revision": "7174112af49979f25a6999e48c73b5e13d08eb7b",
+  "workflows": {
+    "backend": { "url": "https://github.com/jardimdesoftware/horamais/actions/runs/49210315167", "conclusion": "success" },
+    "frontend": { "url": "https://github.com/jardimdesoftware/horamais/actions/runs/49210315113", "conclusion": "success" }
+  },
+  "image_revisions": {
+    "backend": {
+      "linux/amd64": "7174112af49979f25a6999e48c73b5e13d08eb7b",
+      "linux/arm64": "7174112af49979f25a6999e48c73b5e13d08eb7b"
+    },
+    "frontend": {
+      "linux/amd64": "7174112af49979f25a6999e48c73b5e13d08eb7b",
+      "linux/arm64": "7174112af49979f25a6999e48c73b5e13d08eb7b"
+    }
+  },
+  "vm": {
+    "deployed_revision": "7174112af49979f25a6999e48c73b5e13d08eb7b",
+    "backend_digest": "sha256:86639897867adc613fb5b1664413bde5491725f226d72eb5210147e853c1a1f0",
+    "frontend_digest": "sha256:66648f994ae48c2f2db310a2ef0100d26f3e29d890dbfb1b1f116d6dd39eee95",
+    "application_healthy": true,
+    "https_status": 200
+  }
+}

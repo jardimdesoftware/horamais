@@ -7,12 +7,14 @@
 [![Open PRs](https://img.shields.io/github/issues-pr/jardimdesoftware/horamais)](https://github.com/jardimdesoftware/horamais/pulls)
 ![Forks](https://img.shields.io/github/forks/jardimdesoftware/horamais)
 ![Stars](https://img.shields.io/github/stars/jardimdesoftware/horamais)
-[![Vulnerabilidades](./badges/vulnerabilidades.svg)](https://github.com/jardimdesoftware/horamais/security/dependabot)
+[Alertas de dependências no GitHub](https://github.com/jardimdesoftware/horamais/security/dependabot)
 [![CI/CD Back-End](https://img.shields.io/github/actions/workflow/status/jardimdesoftware/horamais/production-back.yml?branch=main&label=CI%2FCD%20Back-End)](https://github.com/jardimdesoftware/horamais/actions/workflows/production-back.yml)
 [![CI/CD Front-End](https://img.shields.io/github/actions/workflow/status/jardimdesoftware/horamais/production-front.yml?branch=main&label=CI%2FCD%20Front-End)](https://github.com/jardimdesoftware/horamais/actions/workflows/production-front.yml)
 
 
 [![Cobertura backend — baseline d1ff311](./badges/cobertura-backend.svg)](docs/cobertura-backend.md)
+
+[Code Quality — evidência de 14/12/2026](docs/qualidade-2026-12-14.md)
 
 # 📘 HoraMais
 
