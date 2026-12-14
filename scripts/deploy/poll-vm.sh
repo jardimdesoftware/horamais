@@ -19,6 +19,17 @@ if [[ -f .deploy/current.env ]] && grep -Fxq "DEPLOYED_REVISION=$revision" .depl
   exit 0
 fi
 
+# Documentação não gera imagens. Preserve o SHA das imagens realmente em uso,
+# sem tentar implantar uma revisão documental nem bloquear o próximo deploy.
+deployed_revision=$(sed -n 's/^DEPLOYED_REVISION=//p' .deploy/current.env 2>/dev/null || true)
+if [[ "$deployed_revision" =~ ^[a-f0-9]{40}$ ]] &&
+   git cat-file -e "$deployed_revision^{commit}" 2>/dev/null &&
+   git diff --quiet "$deployed_revision" "$revision" -- . \
+     ':(top,glob,exclude)*.md' ':(top,glob,exclude)docs/**' ':(top,glob,exclude)badges/**'; then
+  echo "Somente documentacao alterada; mantendo imagens da revisao $deployed_revision"
+  exit 0
+fi
+
 owner=jardimdesoftware
 for component in backend frontend; do
   image="ghcr.io/$owner/horas-discentes-$component:sha-$revision"

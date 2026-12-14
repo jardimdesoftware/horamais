@@ -66,8 +66,16 @@ TestResults/
 Generated\ Files/
 
 # Configurações locais
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
 appsettings.*.json
 *.db
+/tmp/
+/output/
 
 # Docker
 **/docker-compose.override.yml

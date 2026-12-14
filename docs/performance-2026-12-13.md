@@ -50,3 +50,14 @@ da query em ambos os sinais textuais. O Portainer confirmou `primary` conectado.
 
 Execução reproduzível e limites: [observabilidade](observabilidade.md).
 O JSON do k6 fica em `artifacts/performance/summary.json` na máquina de execução.
+
+## Repetição após isolar o logger
+
+O mesmo cenário passou novamente com o logger isolado da PR #559: 2.369
+requisições, 592 iterações, 46,50 requisições/s, 100% dos checks válidos e zero
+falhas HTTP. A média foi 11,85 ms, p95 20,38 ms e p99 33,94 ms.
+O JSON está em `artifacts/performance/summary-private-logger.json` na máquina
+de execução. A privacidade dos logs/traces foi verificada novamente após a carga.
+
+As execuções não controlam cache e contenção de outros processos; a diferença
+de latência não demonstra uma relação causal com a mudança do logger.

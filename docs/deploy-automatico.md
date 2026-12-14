@@ -60,3 +60,20 @@ As referências das imagens e a revisão ficam em `.deploy/current.env`; esse
 arquivo não contém credenciais. O `.env` e o backup do banco continuam privados
 na VM. O teste `scripts/deploy/test-deploy.sh` exercita o primeiro corte e o
 rollback de uma atualização com um Docker simulado.
+
+## Alterações documentais
+
+Os workflows não publicam imagens para mudanças somente em Markdown na raiz,
+`docs/` e `badges/`. O poller compara a revisão candidata com a efetivamente
+implantada e preserva as imagens quando só esses arquivos mudaram. Ele não
+grava um SHA documental como se fosse a revisão das imagens em execução.
+
+Arquivos dentro da aplicação, inclusive Markdown em `front/public/`, continuam
+exigindo imagens aprovadas. Se a revisão anterior não estiver disponível no
+checkout, o poller mantém a verificação normal de imagens. O teste
+`scripts/deploy/test-poll.sh` cobre esses casos usando repositórios Git temporários.
+
+A checagem independente `Repository / private material` continua executando
+em todos os PRs e pushes na `main`, inclusive documentais. A abertura e as
+atualizações de uma PR executam os checks aplicáveis; mudar apenas o estado
+de rascunho para revisão não repete o build da mesma revisão.

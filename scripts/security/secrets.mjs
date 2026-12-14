@@ -11,10 +11,16 @@ export function containsPrivateMaterial(text) {
   } catch { return false; }
 }
 
+export function isPrivateStatePath(path) {
+  const name = path.split('/').at(-1);
+  return /nginx\/certbot\/certbot-data\//.test(path) || name === '.env' ||
+    (name.startsWith('.env.') && name !== '.env.example');
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const paths = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' }).split('\0').filter(Boolean);
   const findings = paths.filter(path => {
-    if (/nginx\/certbot\/certbot-data\//.test(path)) return true;
+    if (isPrivateStatePath(path)) return true;
     try { return containsPrivateMaterial(readFileSync(path, 'utf8')); }
     catch { throw new Error(`Não foi possível verificar o arquivo versionado: ${path}`); }
   });
@@ -22,5 +28,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     console.error('Material privado em arquivos versionados:');
     for (const path of findings) console.error(path);
     process.exitCode = 1;
-  } else console.log('Nenhuma chave privada em arquivos versionados.');
+  } else console.log('Nenhum material privado conhecido em arquivos versionados.');
 }

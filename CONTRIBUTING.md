@@ -4,6 +4,13 @@ Descreva no pull request o problema resolvido, o comportamento resultante e como
 a mudança foi validada. Use o template do repositório e selecione exatamente um
 tipo de mudança, pois os workflows usam esse campo no cálculo da versão.
 
+## Branches e autoria
+
+Use prefixos convencionais como `fix/`, `docs/` e `chore/` nas branches.
+Preserve a autoria configurada pelo mantenedor e não adicione coautoria
+automática. Nas mensagens de merge, use a descrição da mudança e o número
+da PR; evite nomes de ferramentas ou identificadores automáticos de branches.
+
 ## Atualização do CHANGELOG
 
 1. No mesmo PR da mudança, adicione uma entrada em **Não lançado** no

@@ -1,0 +1,63 @@
+{
+  "revision": "d1ff311764172df5bc80a176690c3785d2ae9047",
+  "tests": 133,
+  "scope": "Backend; inclui migrations e snapshot EF Core; não mede frontend",
+  "summary": {
+    "generatedon": "2026-12-13T18:27:16Z",
+    "parser": "MultiReport (3x Cobertura)",
+    "assemblies": 4,
+    "classes": 243,
+    "files": 265,
+    "coveredlines": 18910,
+    "uncoveredlines": 3399,
+    "coverablelines": 22309,
+    "totallines": 29989,
+    "linecoverage": 84.7,
+    "coveredbranches": 475,
+    "totalbranches": 1214,
+    "branchcoverage": 39.1,
+    "coveredmethods": 600,
+    "fullcoveredmethods": 538,
+    "totalmethods": 1140,
+    "methodcoverage": 52.6,
+    "fullmethodcoverage": 47.1
+  },
+  "assemblies": [
+    {
+      "name": "Back.API",
+      "coverage": 46.8,
+      "branchcoverage": 27,
+      "coveredlines": 432,
+      "coverablelines": 923,
+      "coveredbranches": 46,
+      "totalbranches": 170
+    },
+    {
+      "name": "Back.Application",
+      "coverage": 55.6,
+      "branchcoverage": 36.3,
+      "coveredlines": 1322,
+      "coverablelines": 2377,
+      "coveredbranches": 245,
+      "totalbranches": 674
+    },
+    {
+      "name": "Back.Domain",
+      "coverage": 84,
+      "branchcoverage": null,
+      "coveredlines": 269,
+      "coverablelines": 320,
+      "coveredbranches": 0,
+      "totalbranches": 0
+    },
+    {
+      "name": "Back.Infrastructure",
+      "coverage": 90.3,
+      "branchcoverage": 49.7,
+      "coveredlines": 16887,
+      "coverablelines": 18689,
+      "coveredbranches": 184,
+      "totalbranches": 370
+    }
+  ]
+}

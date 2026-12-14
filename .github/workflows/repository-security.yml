@@ -1,0 +1,25 @@
+name: Repository security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  private-material:
+    name: Repository / private material
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify policy and tracked files
+        run: |
+          node --test scripts/security/secrets.test.mjs
+          node scripts/security/secrets.mjs

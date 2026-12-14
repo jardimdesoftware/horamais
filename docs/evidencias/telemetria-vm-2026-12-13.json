@@ -1,0 +1,14 @@
+{
+  "verified_on": "2026-12-13",
+  "revision": "eb96a6c210ee9d10a9a2deaf0ca3a2b94d2a4e34",
+  "release": "1.0.22",
+  "environment": "production VM",
+  "application_healthy": true,
+  "https_status": 200,
+  "logs": { "probe_ingested": true, "private_marker_found": false },
+  "traces": { "probe_ingested": true, "private_marker_found": false },
+  "metrics": { "stream": "http_server_request_duration_count", "records": 4 },
+  "portainer": { "endpoint": "primary", "connected": true, "running_containers": 6 },
+  "operator_ports": { "5080": "127.0.0.1", "9000": "127.0.0.1" },
+  "credentials_published": false
+}
