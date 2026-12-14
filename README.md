@@ -132,6 +132,9 @@ PRs executam os builds e scans das duas arquiteturas sem publicar imagens ou
 releases. A publicação acontece nos eventos de produção já configurados
 (`push` na `main` ou execução manual). O evento de PR integrada foi removido
 para evitar publicação duplicada; releases são vinculadas ao SHA construído.
+Mudanças apenas em Markdown na raiz, `docs/` e `badges/` não geram imagens.
+A verificação de material privado continua executando em todos os PRs e pushes
+na `main`, inclusive quando a mudança é somente documental.
 
 A documentação do projeto está disponível na nossa [📖 Wiki](https://github.com/jardimdesoftware/horamais/wiki), contendo:
 

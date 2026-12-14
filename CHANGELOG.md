@@ -15,6 +15,10 @@ e o [guia de contribuição](CONTRIBUTING.md#atualização-do-changelog).
 
 ### Correções
 
+- **CI/CD:** documentação e badges deixam de gerar imagens/releases; o poller
+  preserva a revisão efetivamente implantada nesses casos. A checagem de
+  material privado continua em todos os PRs e pushes na main, inclusive documentais.
+
 - **Backend:** tratamento de falhas e apontamentos de Code Quality em validação
   na [PR #560](https://github.com/jardimdesoftware/horamais/pull/560).
 - **Documentação:** reconcilia releases e imagens históricas, publica baseline

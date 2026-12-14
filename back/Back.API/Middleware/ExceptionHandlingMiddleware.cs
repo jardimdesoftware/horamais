@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Http;
+using Back.Application.Exceptions;
 using Microsoft.Extensions.Logging;
 using System;
 using System.Net;
@@ -24,10 +25,19 @@ public class ExceptionHandlingMiddleware
         {
             await _next(context);
         }
-        catch (Exception ex)
+        catch (Exception ex) when (CanHandle(context, ex))
         {
             await HandleExceptionAsync(context, ex);
         }
+    }
+
+    private static bool CanHandle(HttpContext context, Exception exception)
+    {
+        if (context.Response.HasStarted || context.RequestAborted.IsCancellationRequested)
+            return false;
+        // Cancelamento do cliente pertence ao servidor HTTP. Um timeout interno
+        // ainda precisa produzir resposta sanitizada para o cliente conectado.
+        return exception is not OutOfMemoryException;
     }
 
     private async Task HandleExceptionAsync(HttpContext context, Exception exception)
@@ -55,6 +65,12 @@ public class ExceptionHandlingMiddleware
 
     private static (int statusCode, string mensagem) MapException(Exception exception) => exception switch
     {
+        EmailDeliveryException ex when ex.InnerException is not null && IsSmtpAuthError(ex.InnerException)
+            => (StatusCodes.Status502BadGateway, "Falha na autenticação com o servidor de e-mail. Verifique as credenciais SMTP."),
+
+        EmailDeliveryException
+            => (StatusCodes.Status502BadGateway, "Não foi possível conectar ao servidor de e-mail. Tente novamente mais tarde."),
+
         ArgumentException ex
             => (StatusCodes.Status400BadRequest, ex.Message),
 

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 
@@ -37,11 +38,8 @@ internal static class TurmaInputValidator
     {
         var decomposto = texto.Normalize(NormalizationForm.FormD);
         var sb = new StringBuilder(decomposto.Length);
-        foreach (var c in decomposto)
-        {
-            if (CharUnicodeInfo.GetUnicodeCategory(c) != UnicodeCategory.NonSpacingMark)
-                sb.Append(c);
-        }
+        foreach (var c in decomposto.Where(c => CharUnicodeInfo.GetUnicodeCategory(c) != UnicodeCategory.NonSpacingMark))
+            sb.Append(c);
         return sb.ToString().Normalize(NormalizationForm.FormC);
     }
 }

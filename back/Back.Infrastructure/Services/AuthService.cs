@@ -82,9 +82,9 @@ public class AuthService : IAuthService
             };
             payload = await GoogleJsonWebSignature.ValidateAsync(dto.IdToken, settings);
         }
-        catch (Exception)
+        catch (InvalidJwtException ex)
         {
-            throw new UnauthorizedAccessException("Token do Google inválido ou expirado.");
+            throw new UnauthorizedAccessException("Token do Google inválido ou expirado.", ex);
         }
 
         if (!payload.EmailVerified)

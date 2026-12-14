@@ -21,8 +21,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check scripts and rollback behavior
         run: |
-          bash -n scripts/deploy/*.sh
+          for script in scripts/deploy/*.sh; do bash -n "$script"; done
           bash scripts/deploy/test-deploy.sh
+          bash scripts/deploy/test-poll.sh
       - name: Check Compose image overrides and proxy ports
         env:
           PORT_MACHINE_FRONTEND: "127.0.0.1:3000"

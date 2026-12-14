@@ -4,6 +4,10 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - '*.md'
+      - 'docs/**'
+      - 'badges/**'
 
   pull_request:
     branches:
@@ -12,7 +16,6 @@ on:
       - opened
       - synchronize
       - reopened
-      - ready_for_review
     paths:
       - "back/**"
       - ".github/workflows/**"
