@@ -1,4 +1,4 @@
-# Auditoria de releases e imagens — 13/12/2026
+# Auditoria de releases e imagens — 13–14/12/2026
 
 Verificação por `gh api .../releases`, tags Git e `docker buildx imagetools
 inspect`, incluindo o campo de revisão de cada plataforma. Datas do CHANGELOG
@@ -7,6 +7,8 @@ com as imagens; os resultados abaixo registram o estado observado.
 
 | Release | Commit Git | Revisão backend | Revisão frontend | Resultado |
 |---|---|---|---|---|
+| [1.0.24](https://github.com/jardimdesoftware/horamais/releases/tag/1.0.24) | `7174112a` | 7174112a | 7174112a | Ambas conferem (AMD64/ARM64); implantação e telemetria verificadas na VM |
+| [1.0.23](https://github.com/jardimdesoftware/horamais/releases/tag/1.0.23) | `74e46433` | 74e46433 | 74e46433 | Ambas conferem (AMD64/ARM64); implantação e telemetria verificadas na VM |
 | [1.0.22](https://github.com/jardimdesoftware/horamais/releases/tag/1.0.22) | `eb96a6c2` | eb96a6c2 | eb96a6c2 | Ambas conferem (AMD64/ARM64); revisão implantada na VM |
 | [1.0.21](https://github.com/jardimdesoftware/horamais/releases/tag/1.0.21) | `60fcf5ba` | d1ff3117 | d1ff3117 | Divergência de revisão |
 | [1.0.20](https://github.com/jardimdesoftware/horamais/releases/tag/1.0.20) | `d1ff3117` | 510beed2 | 510beed2 | Divergência de revisão |
@@ -25,6 +27,9 @@ com as imagens; os resultados abaixo registram o estado observado.
 | [1.0.7](https://github.com/jardimdesoftware/horamais/releases/tag/1.0.7) | `6016c57f` | 6016c57f | indisponível | Lacuna histórica |
 
 ## Resultado e remediação
+
+As [evidências da 1.0.24](evidencias/publicacao-1.0.24.json) identificam os
+workflows aprovados, as revisões por plataforma e os digests implantados.
 
 As imagens 1.0.20 apontam para a PR #554, enquanto a tag Git também inclui #555.
 As imagens 1.0.21 apontam para #555; a tag Git já inclui #557/#558. As notas

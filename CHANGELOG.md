@@ -5,13 +5,17 @@ America/Sao_Paulo. As tags são preservadas como publicadas no GitHub; frontend
 e backend têm workflows próprios, portanto uma release não garante que ambos
 os componentes tenham recebido uma nova imagem. Cada item identifica seu escopo.
 
-O histórico foi reconciliado em 13/12/2026 com as notas de release e os
+O histórico foi reconciliado em 13–14/12/2026 com as notas de release e os
 metadados das imagens AMD64/ARM64. A [auditoria de releases](docs/auditoria-releases.md)
 registra duas imagens ausentes e divergências entre tags Git e imagens em
 1.0.20/1.0.21. Consulte as [releases anteriores](https://github.com/jardimdesoftware/horamais/releases)
 e o [guia de contribuição](CONTRIBUTING.md#atualização-do-changelog).
 
 ## Não lançado
+
+Nenhuma mudança pendente registrada.
+
+## [1.0.24](https://github.com/jardimdesoftware/horamais/releases/tag/1.0.24) — 2026-12-14
 
 ### Correções
 
@@ -21,12 +25,22 @@ e o [guia de contribuição](CONTRIBUTING.md#atualização-do-changelog).
 - **Segurança:** ambientes locais e artefatos de validação ficam fora do índice;
   o CI também recusa arquivos `.env` adicionados à força, preservando modelos
   `.env.example`. O teste de tratamento de exceções descarta o leitor de resposta.
-
-- **Backend:** tratamento de falhas e apontamentos de Code Quality em validação
-  na [PR #560](https://github.com/jardimdesoftware/horamais/pull/560).
 - **Documentação:** reconcilia releases e imagens históricas, publica baseline
   de cobertura e corrige links do README e convenções de autoria
-  ([#556](https://github.com/jardimdesoftware/horamais/issues/556)).
+  ([#561](https://github.com/jardimdesoftware/horamais/pull/561)).
+- **Publicação:** tag, quatro variantes de imagem e VM conferidas em
+  `7174112a`; HTTPS 200, aplicação saudável e telemetria confirmada.
+
+## [1.0.23](https://github.com/jardimdesoftware/horamais/releases/tag/1.0.23) — 2026-12-14
+
+### Correções
+
+- **Backend:** falhas de autenticação, SMTP, middleware e worker deixam de
+  ocultar cancelamento, erros de configuração e falhas fatais
+  ([#560](https://github.com/jardimdesoftware/horamais/pull/560)). A suíte passa
+  a 151 testes backend, com novos cenários de exceções e lembretes.
+- **Publicação:** tag, imagens AMD64/ARM64 e VM conferidas em `74e46433`;
+  HTTPS 200, aplicação saudável e ingestão dos três sinais confirmada.
 
 ## [1.0.22](https://github.com/jardimdesoftware/horamais/releases/tag/1.0.22) — 2026-12-13
 
