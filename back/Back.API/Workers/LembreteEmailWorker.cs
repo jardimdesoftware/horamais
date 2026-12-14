@@ -28,7 +28,7 @@ public class LembreteEmailWorker : BackgroundService
         {
             await Task.Delay(AtrasoInicial, stoppingToken);
         }
-        catch (OperationCanceledException)
+        catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
         {
             return;
         }
@@ -42,7 +42,7 @@ public class LembreteEmailWorker : BackgroundService
             }
             while (await timer.WaitForNextTickAsync(stoppingToken));
         }
-        catch (OperationCanceledException)
+        catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
         {
             // Encerramento normal da aplicação.
         }
@@ -63,7 +63,7 @@ public class LembreteEmailWorker : BackgroundService
         {
             // Encerramento normal da aplicação.
         }
-        catch (Exception ex)
+        catch (Exception ex) when (ex is not OutOfMemoryException && !stoppingToken.IsCancellationRequested)
         {
             _logger.LogError(ex, "Falha ao processar lembretes de pendência.");
         }

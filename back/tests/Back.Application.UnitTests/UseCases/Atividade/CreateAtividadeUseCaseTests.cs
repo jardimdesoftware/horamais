@@ -82,7 +82,7 @@ public class CreateAtividadeUseCaseTests
 
         result.Should().NotBe(Guid.Empty);
         atividadeRepo.Verify(r => r.AddAsync(It.Is<DomainAtividade>(a =>
-            a.PossuiCurricularizacaoExtensao == true &&
+            a.PossuiCurricularizacaoExtensao &&
             a.HorasCurricularizacaoExtensao == 20
         )), Times.Once);
     }
@@ -119,7 +119,7 @@ public class CreateAtividadeUseCaseTests
 
         result.Should().NotBe(Guid.Empty);
         atividadeRepo.Verify(r => r.AddAsync(It.Is<DomainAtividade>(a =>
-            a.PossuiCurricularizacaoExtensao == false &&
+            !a.PossuiCurricularizacaoExtensao &&
             a.HorasCurricularizacaoExtensao == null
         )), Times.Once);
     }
