@@ -56,7 +56,8 @@ public class ExceptionBoundaryTests
         await middleware.InvokeAsync(context);
         Assert.Equal(status, context.Response.StatusCode);
         context.Response.Body.Position = 0;
-        Assert.DoesNotContain("detalhe-privado", await new StreamReader(context.Response.Body).ReadToEndAsync());
+        using var reader = new StreamReader(context.Response.Body);
+        Assert.DoesNotContain("detalhe-privado", await reader.ReadToEndAsync());
     }
 
     [Fact]

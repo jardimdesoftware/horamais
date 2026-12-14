@@ -18,6 +18,9 @@ e o [guia de contribuição](CONTRIBUTING.md#atualização-do-changelog).
 - **CI/CD:** documentação e badges deixam de gerar imagens/releases; o poller
   preserva a revisão efetivamente implantada nesses casos. A checagem de
   material privado continua em todos os PRs e pushes na main, inclusive documentais.
+- **Segurança:** ambientes locais e artefatos de validação ficam fora do índice;
+  o CI também recusa arquivos `.env` adicionados à força, preservando modelos
+  `.env.example`. O teste de tratamento de exceções descarta o leitor de resposta.
 
 - **Backend:** tratamento de falhas e apontamentos de Code Quality em validação
   na [PR #560](https://github.com/jardimdesoftware/horamais/pull/560).
