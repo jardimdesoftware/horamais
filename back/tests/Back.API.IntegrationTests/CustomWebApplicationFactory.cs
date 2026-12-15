@@ -6,6 +6,12 @@ using Back.Application.DTOs.Auth;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Configuration;
+using Microsoft.AspNetCore.TestHost;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+using Back.Application.Interfaces;
+using Back.Application.Interfaces.Services;
+using Back.Application.Interfaces.Identity;
 
 using Testcontainers.PostgreSql;
 
@@ -18,10 +24,28 @@ namespace Back.API.IntegrationTests;
 /// </summary>
 public class CustomWebApplicationFactory : WebApplicationFactory<Program>, IAsyncLifetime
 {
+    public TestFileStorage Storage { get; } = new();
+    public RecordingEmailService Emails { get; } = new();
+    public TestGoogleIdTokenValidator Google { get; } = new();
+
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.ConfigureAppConfiguration((_, config) => config.AddInMemoryCollection(
-            new Dictionary<string, string?> { ["INITIAL_ADMIN_EMAIL"] = "" }));
+            new Dictionary<string, string?>
+            {
+                ["INITIAL_ADMIN_EMAIL"] = "",
+                ["COORDENADOR_CONVITE_LINK"] = "http://frontend.integration.invalid/criarContaCoordenador",
+                ["SECRETARIA_EMAIL"] = "secretaria@integration.invalid"
+            }));
+        builder.ConfigureTestServices(services =>
+        {
+            services.RemoveAll<IFileStorageService>();
+            services.AddSingleton<IFileStorageService>(Storage);
+            services.RemoveAll<IEmailService>();
+            services.AddSingleton<IEmailService>(Emails);
+            services.RemoveAll<IGoogleIdTokenValidator>();
+            services.AddSingleton<IGoogleIdTokenValidator>(Google);
+        });
     }
     public const string AdminEmail = "admin.teste@ifpe.edu.br";
     public const string AdminPassword = "Admin@1234";

@@ -1,13 +1,11 @@
 import { useEffect } from 'react';
 
 import { turmaAlunosKey } from '@/hooks/useTurmaAlunos';
-import { HubConnectionBuilder } from '@microsoft/signalr';
+import { HubConnectionBuilder, HttpTransportType } from '@microsoft/signalr';
 import { useQueryClient } from '@tanstack/react-query';
 
-// O hub é mapeado na raiz do backend (/hubs/turma), fora do prefixo /api dos
-// controllers. Derivamos a URL a partir da mesma env da API.
-const apiBase = process.env.NEXT_PUBLIC_API_URL || '/api';
-const HUB_URL = `${apiBase.replace(/\/api\/?$/, '')}/hubs/turma`;
+// O BFF autentica cada poll com a sessão HttpOnly. O JWT fica no servidor.
+const HUB_URL = '/api/realtime/turma';
 
 /**
  * Mantém uma conexão SignalR com o grupo da turma aberta. Quando um aluno entra
@@ -34,7 +32,7 @@ export function useTurmaRealtime(
     if (!grupoTurmaId || !queryKeyId) return;
 
     const connection = new HubConnectionBuilder()
-      .withUrl(HUB_URL, { withCredentials: false })
+      .withUrl(HUB_URL, { transport: HttpTransportType.LongPolling })
       .withAutomaticReconnect()
       .build();
 

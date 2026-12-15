@@ -76,8 +76,8 @@ namespace Back.Application.UseCases.Certificado
             certificado.Grupo = request.Grupo;
             certificado.PeriodoLetivo = request.PeriodoLetivo;
             certificado.CargaHoraria = request.CargaHoraria;
-            certificado.DataInicio = request.DataInicio;
-            certificado.DataFim = request.DataFim;
+            certificado.DataInicio = CalendarDate.AsUtc(request.DataInicio);
+            certificado.DataFim = CalendarDate.AsUtc(request.DataFim);
             certificado.TotalPeriodos = request.TotalPeriodos;
             certificado.Descricao = request.Descricao;
             certificado.Tipo = (TipoCertificado)request.Tipo;

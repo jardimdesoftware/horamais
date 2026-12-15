@@ -24,17 +24,20 @@ public class AuthService : IAuthService
     private readonly IConfiguration _config;
     private readonly ApplicationDbContext _context;
     private readonly UserAdministrationService _administration;
+    private readonly IGoogleIdTokenValidator _googleTokens;
 
     public AuthService(
         UserManager<IdentityUser> userManager,
         IConfiguration config,
         ApplicationDbContext context,
-        UserAdministrationService administration)
+        UserAdministrationService administration,
+        IGoogleIdTokenValidator googleTokens)
     {
         _userManager = userManager;
         _config = config;
         _context = context;
         _administration = administration;
+        _googleTokens = googleTokens;
     }
 
     public async Task<LoginResponseDto> LoginAsync(LoginRequestDto dto)
@@ -73,14 +76,10 @@ public class AuthService : IAuthService
         if (string.IsNullOrWhiteSpace(clientId))
             throw new UnauthorizedAccessException("Login com Google não configurado.");
 
-        GoogleJsonWebSignature.Payload payload;
+        VerifiedGoogleIdentity payload;
         try
         {
-            var settings = new GoogleJsonWebSignature.ValidationSettings
-            {
-                Audience = new[] { clientId }
-            };
-            payload = await GoogleJsonWebSignature.ValidateAsync(dto.IdToken, settings);
+            payload = await _googleTokens.ValidateAsync(dto.IdToken, clientId);
         }
         catch (InvalidJwtException ex)
         {

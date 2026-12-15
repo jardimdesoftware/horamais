@@ -26,6 +26,7 @@ on:
       - "garage.toml"
       - "scripts/garage/**"
       - "scripts/release/**"
+      - "scripts/quality/**"
 
   workflow_dispatch:
     inputs:
@@ -197,12 +198,28 @@ jobs:
       - name: Build
         run: |
           cd back/Back.API
-          dotnet build Back.sln --no-restore
+          dotnet build Back.sln --no-restore --configuration Release
 
       - name: Run tests
         run: |
           cd back/Back.API
-          dotnet test Back.sln --no-build
+          dotnet test Back.sln --configuration Release --no-build --collect:"XPlat Code Coverage" --results-directory ../TestResults/coverage
+
+      - name: Enforce backend coverage
+        run: |
+          dotnet tool install dotnet-reportgenerator-globaltool --version 5.5.1 --tool-path /tmp/horamais-reportgenerator
+          /tmp/horamais-reportgenerator/reportgenerator '-reports:back/TestResults/coverage/**/coverage.cobertura.xml' '-targetdir:back/TestResults/coverage/merged' '-reporttypes:Html;Cobertura;JsonSummary;Badges'
+          node --test scripts/quality/check-coverage.test.mjs
+          node scripts/quality/check-coverage.mjs back/TestResults/coverage/merged/Summary.json
+
+      - name: Preserve coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-coverage-${{ matrix.arch }}
+          path: back/TestResults/coverage
+          if-no-files-found: warn
+          retention-days: 14
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3

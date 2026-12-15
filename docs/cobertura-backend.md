@@ -1,62 +1,79 @@
-# Cobertura do backend — baseline de 13/12/2026
+# Cobertura do backend — 14/12/2026
 
-Revisão medida: `d1ff311764172df5bc80a176690c3785d2ae9047`. Os 133 testes passaram,
-incluindo integração com PostgreSQL real. Coverlet 6.0.4 e ReportGenerator 5.5.1
-combinaram os três relatórios; o [resumo exportado](evidencias/cobertura-d1ff311.json)
-permite conferir contagens, data e escopo. O badge identifica essa revisão e
-não é uma medição contínua da main.
+A medição da revisão `ac23365c25bf1f16f4b88031403639ea30d37ba9` atingiu
+**92,23% de linhas**, acima da meta obrigatória de 90%. Os **167 testes** passaram:
+34 de domínio, 87 de aplicação e 46 de integração com PostgreSQL real descartável.
+O [resumo exportado](evidencias/cobertura-ac23365.json) identifica revisão,
+data, ferramentas, contagens e escopo.
 
-| Medida | Contagem | Cobertura |
+| Medida | Contagem | Resultado |
 |---|---|---|
-| Linhas | 18.910 / 22.309 | 84,7% |
-| Ramificações | 475 / 1.214 | 39,1% |
-| Métodos | 600 / 1.140 | 52,6% |
+| Linhas | 20.671 / 22.413 | 92,23% |
+| Branches | 831 / 1.276 | 65,13% |
+| Métodos | 1.031 / 1.155 | 89,26% |
 
-| Assembly | Linhas | Ramificações |
+Os percentuais acima são calculados pelas contagens. O ReportGenerator exibe
+92,2%, 65,1% e 89,2% por truncamento; o gate compara os inteiros sem arredondar.
+A meta obrigatória é de linhas; branches e métodos são publicados separadamente.
+
+| Assembly | Linhas | Branches |
 |---|---|---|
-| Back.API | 46.8% | 27% |
-| Back.Application | 55.6% | 36.3% |
-| Back.Domain | 84% | sem ramificações instrumentadas |
-| Back.Infrastructure | 90.3% | 49.7% |
+| Back.API | 83,4% | 64,6% |
+| Back.Application | 90,5% | 64,2% |
+| Back.Domain | 90,3% | sem branches instrumentadas |
+| Back.Infrastructure | 92,9% | 67% |
 
-## Interpretação e trabalho pendente
+## Escopo e evidências
 
-A meta de 90% **não foi atingida**. Não foram excluídos arquivos para aumentar a
-porcentagem. Migrations e snapshot gerados do EF Core estão incluídos e afetam
-o total; confira também os números por camada, especialmente API e aplicação.
-Testes passando e boa cobertura de migrations não comprovam os fluxos de negócio.
+As quatro camadas estão incluídas. Não foram adicionadas exclusões nem testes
+que executam migrations ou snapshots somente para elevar a porcentagem. As 25
+classes geradas continuam com 16.327/17.380 linhas cobertas. Nas outras classes,
+a cobertura passou de 52,4% na baseline para **4.344/5.033 linhas — 86,31%**.
+Essa separação explica a composição do total, sem alterar o resultado do gate.
 
-Das 22.309 linhas instrumentadas, 17.380 pertencem a 25 classes de migrations
-e snapshot, com 16.327 cobertas. Nas demais classes há 2.583 de 4.929 linhas
-cobertas (52,4%). Esse recorte descritivo usa os nomes das classes no relatório;
-não alterou a configuração do Coverlet nem a métrica total de 84,7%.
+Os novos cenários exercitam cadastro e tickets Google, autorização entre cursos,
+rotatividade de códigos, matrícula e remoção em cascata, envio/edição/download de
+certificados, correção de horas e aprovação idempotente, conclusão e aviso à
+secretaria, lembretes, revogação de acesso e notificações SignalR autenticadas.
+O teste com PostgreSQL reproduziu e corrigiu o erro de datas sem fuso no envio.
 
-Após essa baseline, a PR #559 levou a suíte a 139 testes e adicionou casos de
-privacidade da telemetria. Esse novo total de testes não foi apresentado como
-uma nova porcentagem de cobertura. Os 21 testes do frontend também não medem
-a cobertura de todas as páginas; o carregamento via transpile/VM de algumas
-suítes exige cuidado antes de ativar instrumentação de cobertura no Jest.
+Somente as fronteiras externas de identidade Google, e-mail e armazenamento são
+substituídas na fixture isolada. A aplicação continua verificando a assinatura e
+a audiência com Google.Apis.Auth na implementação de produção. Os testes usam
+tickets/JWTs emitidos pela aplicação, Identity, HTTP, autorização, EF e PostgreSQL
+reais. Esses testes não substituem o aceite com uma conta ALUNO em produção (#480).
 
-A PR #560 amplia os testes dos limites de exceção e lembretes. Novos testes
-não alteram este badge: é necessária uma nova execução de cobertura para
-publicar porcentagens da revisão seguinte.
+## Gate obrigatório
 
-Prioridades: fluxos completos de turma/aluno/certificado; autorização entre
-cursos; aprovação/reprovação e limites de horas; falhas em anexos/persistência;
-revogação de acesso. Implementar um gate obrigatório de 90% sem atingir a meta
-deixaria a publicação bloqueada. A ampliação da suíte e a ativação desse gate
-permanecem explicitamente na issue #556.
+[Backend quality](../.github/workflows/backend-quality.yml) executa em todos os
+PRs e pushes na main, inclusive documentais, com o check `Backend / coverage 90%`.
+O pipeline de imagem também coleta e verifica cobertura em AMD64 e ARM64 antes
+de publicar. HTML, Cobertura, JSON e badges ficam nos artefatos por 14 dias.
+
+O [verificador](../scripts/quality/check-coverage.mjs) rejeita relatórios parciais,
+contagens inválidas e resultados abaixo de 90%, sem confiar no percentual
+arredondado. A política de proteção exige esse check; sua aplicação no GitHub
+continua dependendo de ADMIN, conforme o [procedimento](protecao-repositorio.md).
+
+O badge do README identifica a revisão medida; o check e seus artefatos mostram
+as medições seguintes. Os 29 testes frontend não são apresentados como cobertura
+de todas as páginas: algumas suítes carregam TypeScript por transpile/VM.
 
 ## Reproduzir
 
-Exemplo Linux, com .NET 8, Docker e Testcontainers configurados:
+Com .NET 8, Docker e Node 22, usando uma pasta de resultados nova:
 
 ```sh
 cd back/Back.API
-dotnet test Back.sln --configuration Release --collect:'XPlat Code Coverage' --results-directory ../TestResults/unidade2
-dotnet tool install dotnet-reportgenerator-globaltool --version 5.5.1 --tool-path /tmp/reportgenerator
-/tmp/reportgenerator/reportgenerator '-reports:../TestResults/unidade2/**/coverage.cobertura.xml' '-targetdir:../TestResults/unidade2/merged' '-reporttypes:Html;Cobertura;JsonSummary;Badges'
+dotnet test Back.sln -c Release --collect:'XPlat Code Coverage' --results-directory ../TestResults/coverage
+cd ../..
+dotnet tool install dotnet-reportgenerator-globaltool --version 5.5.1 --tool-path /tmp/horamais-reportgenerator
+/tmp/horamais-reportgenerator/reportgenerator '-reports:back/TestResults/coverage/**/coverage.cobertura.xml' '-targetdir:back/TestResults/coverage/merged' '-reporttypes:Html;Cobertura;JsonSummary;Badges'
+node scripts/quality/check-coverage.mjs back/TestResults/coverage/merged/Summary.json
 ```
 
-Use uma pasta de resultados vazia por execução para não misturar revisões.
-Registre a nova revisão e substitua resumo/badge somente após a medição real.
+## Baseline preservada
+
+A medição de 13/12 na revisão `d1ff311` teve 133 testes, 18.910/22.309 linhas
+(84,7%) e 475/1.214 branches (39,1%). O [resumo histórico](evidencias/cobertura-d1ff311.json)
+continua disponível. A nova medição substitui o badge; o histórico não foi regravado.
