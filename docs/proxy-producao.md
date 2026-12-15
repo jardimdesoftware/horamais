@@ -1,8 +1,10 @@
 # Proxy de produção do HoraMais
 
 O registro A de `horamais.me` aponta para o IPv4 público da VM. O Nginx do host
-recebe HTTP e HTTPS. O frontend encaminha `/api/` pela rede do Compose, e o
-Nginx encaminha `/hubs/` diretamente ao backend para permitir WebSocket.
+recebe HTTP e HTTPS. O frontend encaminha `/api/` pela rede do Compose. As
+notificações do navegador usam `/api/realtime/turma` e `/api/realtime/certificado`
+com Long Polling autenticado pelo BFF; o JWT permanece no servidor. O Nginx
+preserva `/hubs/` para clientes diretos autenticados do backend.
 
 ## Portas e configuração
 
@@ -74,12 +76,13 @@ do site e `/etc/letsencrypt` no backup da VM.
 Após uma alteração, confira o redirecionamento HTTP, a sessão e o login Google
 com uma conta de teste autorizada. Envie e baixe um certificado de teste e
 confirme a atualização em tempo real em uma segunda sessão. Para isolar o
-caminho dos hubs, compare os retornos local e público da negociação SignalR.
+caminho dos hubs, confira que uma negociação sem sessão é recusada com 401.
+Uma resposta 200 anônima deixou de ser um resultado esperado.
 
 ```sh
-curl -fsS -X POST 'http://127.0.0.1:5000/hubs/turma/negotiate?negotiateVersion=1'
-curl -fsS -X POST 'https://horamais.me/hubs/turma/negotiate?negotiateVersion=1'
-curl -fsS -X POST 'https://horamais.me/hubs/certificado/negotiate?negotiateVersion=1'
+curl -s -o /dev/null -w '%{http_code}\n' -X POST 'http://127.0.0.1:5000/hubs/turma/negotiate?negotiateVersion=1'
+curl -s -o /dev/null -w '%{http_code}\n' -X POST 'https://horamais.me/api/realtime/turma/negotiate?negotiateVersion=1'
+curl -s -o /dev/null -w '%{http_code}\n' -X POST 'https://horamais.me/api/realtime/certificado/negotiate?negotiateVersion=1'
 ```
 
 Se o retorno local funcionar e o público falhar, confira o destino da rota e

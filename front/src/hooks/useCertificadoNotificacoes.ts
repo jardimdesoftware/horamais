@@ -4,12 +4,14 @@ import {
   listarCertificadosPorCurso,
   StatusCertificado
 } from '@/services/certificateService';
-import { HubConnectionBuilder, LogLevel } from '@microsoft/signalr';
+import {
+  HubConnectionBuilder,
+  HttpTransportType,
+  LogLevel
+} from '@microsoft/signalr';
 
-// O hub é mapeado na raiz do backend (/hubs/certificado), fora do prefixo /api
-// dos controllers. Derivamos a URL a partir da mesma env da API.
-const apiBase = process.env.NEXT_PUBLIC_API_URL || '/api';
-const HUB_URL = `${apiBase.replace(/\/api\/?$/, '')}/hubs/certificado`;
+// O BFF autentica cada poll com a sessão HttpOnly. O JWT fica no servidor.
+const HUB_URL = '/api/realtime/certificado';
 
 /**
  * Evento de janela que sinaliza que o conjunto de certificados do curso mudou
@@ -50,7 +52,7 @@ export function useCertificadoNotificacoes(cursoId: string | undefined) {
     // O baseline (contagem ao montar e a cada navegação) é disparado pelo
     // consumidor via `refetch`; aqui cuidamos apenas da assinatura em tempo real.
     const connection = new HubConnectionBuilder()
-      .withUrl(HUB_URL, { withCredentials: false })
+      .withUrl(HUB_URL, { transport: HttpTransportType.LongPolling })
       .withAutomaticReconnect()
       // Silencia o log do SignalR: tratamos falhas aqui mesmo. Sem isto, o abort
       // do negotiate causado pelo duplo-mount do StrictMode (dev) aparece como

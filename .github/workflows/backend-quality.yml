@@ -1,0 +1,46 @@
+name: Backend quality
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  coverage:
+    name: Backend / coverage 90%
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test and collect all backend layers
+        run: |
+          cd back/Back.API
+          dotnet test Back.sln -c Release --collect:'XPlat Code Coverage' --results-directory ../TestResults/coverage
+      - name: Enforce unrounded 90% line coverage
+        run: |
+          dotnet tool install dotnet-reportgenerator-globaltool --version 5.5.1 --tool-path /tmp/horamais-reportgenerator
+          /tmp/horamais-reportgenerator/reportgenerator '-reports:back/TestResults/coverage/**/coverage.cobertura.xml' '-targetdir:back/TestResults/coverage/merged' '-reporttypes:Html;Cobertura;JsonSummary;Badges'
+          node --test scripts/quality/check-coverage.test.mjs
+          node scripts/quality/check-coverage.mjs back/TestResults/coverage/merged/Summary.json
+      - name: Preserve measured coverage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-quality-coverage
+          path: back/TestResults/coverage
+          if-no-files-found: warn
+          retention-days: 14

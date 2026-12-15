@@ -29,7 +29,12 @@ function resolveApiBaseUrl() {
 
 function buildTargetUrl(path: string[], request: Request) {
   const sourceUrl = new URL(request.url);
-  const targetUrl = new URL(`${resolveApiBaseUrl()}/${path.join('/')}`);
+  const realtime = path[0] === 'realtime';
+  const base = realtime
+    ? resolveApiBaseUrl().replace(/\/api$/, '')
+    : resolveApiBaseUrl();
+  const targetPath = realtime ? ['hubs', ...path.slice(1)] : path;
+  const targetUrl = new URL(`${base}/${targetPath.join('/')}`);
   targetUrl.search = sourceUrl.search;
   return targetUrl;
 }
@@ -64,17 +69,29 @@ const NULL_BODY_STATUSES = new Set([101, 103, 204, 205, 304]);
 async function proxy(request: Request, context: RouteContext) {
   const { path } = await context.params;
   const method = request.method.toUpperCase();
+  const realtime = path[0] === 'realtime';
+  if (
+    realtime &&
+    (!['turma', 'certificado'].includes(path[1] ?? '') ||
+      path.length > 3 ||
+      (path[2] && path[2] !== 'negotiate') ||
+      !['GET', 'POST', 'DELETE'].includes(method))
+  )
+    return new Response(null, { status: 404 });
   const hasBody = method !== 'GET' && method !== 'HEAD';
   const requestInit: RequestInit = {
     method,
     headers: copyRequestHeaders(request),
-    cache: 'no-store'
+    cache: 'no-store',
+    signal: request.signal
   };
 
   const session = await getToken({
     req: request as NextRequest,
     secret: process.env.NEXTAUTH_SECRET!
   });
+  if (realtime && !session?.accessToken)
+    return new Response(null, { status: 401 });
   if (session?.accessToken) {
     (requestInit.headers as Headers).set(
       'Authorization',

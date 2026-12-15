@@ -13,7 +13,26 @@ e o [guia de contribuição](CONTRIBUTING.md#atualização-do-changelog).
 
 ## Não lançado
 
-Nenhuma mudança pendente registrada.
+### Correções
+
+- **Backend:** datas de certificados recebidas sem fuso passam a ser gravadas
+  em UTC preservando o dia informado, corrigindo falhas de envio/edição no PostgreSQL.
+- **Frontend e backend:** notificações exigem coordenador autenticado e vínculo
+  com o curso/turma. O navegador usa Long Polling pelo BFF, mantendo o JWT no servidor.
+- **Frontend:** atualiza as versões transitivas vulneráveis de glob/minimatch,
+  preservando o contrato CommonJS antigo dos consumidores de minimatch 3.
+
+### Alterações
+
+- **CI/CD:** cobertura de linhas do backend passa a ter gate obrigatório de 90%,
+  com relatório combinado das quatro camadas e artefatos por arquitetura.
+  Uma checagem independente executa em todos os PRs para permitir proteção da main.
+- **Documentação:** remove o antigo gerador de badge que gravava diretamente na
+  main; o README aponta para os alertas atuais no GitHub.
+- **Testes e operação:** amplia testes de fluxos de cadastro Google, turmas, alunos,
+  certificados, e-mails e notificações em PostgreSQL descartável; disponibiliza
+  política e script verificável de proteção do repositório
+  ([#556](https://github.com/jardimdesoftware/horamais/issues/556)).
 
 ## [1.0.24](https://github.com/jardimdesoftware/horamais/releases/tag/1.0.24) — 2026-12-14
 

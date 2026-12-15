@@ -206,8 +206,10 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 app.MapControllers();
-app.MapHub<Back.API.Hubs.TurmaHub>("/hubs/turma");
-app.MapHub<Back.API.Hubs.CertificadoHub>("/hubs/certificado");
+app.MapHub<Back.API.Hubs.TurmaHub>("/hubs/turma", options =>
+    options.LongPolling.PollTimeout = TimeSpan.FromSeconds(20));
+app.MapHub<Back.API.Hubs.CertificadoHub>("/hubs/certificado", options =>
+    options.LongPolling.PollTimeout = TimeSpan.FromSeconds(20));
 
 app.Run();
 

@@ -11,6 +11,7 @@
     <PackageReference Include="coverlet.collector" Version="6.0.4" />
     <PackageReference Include="FluentAssertions" Version="8.11.0" />
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="8.0.34" />
+    <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="8.0.34" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.2" />
     <!-- Corrige a dependência transitiva vulnerável trazida pelo Testcontainers 3.x. -->
     <PackageReference Include="SSH.NET" Version="2026.0.1" />
