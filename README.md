@@ -12,7 +12,7 @@
 [![CI/CD Front-End](https://img.shields.io/github/actions/workflow/status/jardimdesoftware/horamais/production-front.yml?branch=main&label=CI%2FCD%20Front-End)](https://github.com/jardimdesoftware/horamais/actions/workflows/production-front.yml)
 
 
-[![Cobertura backend — baseline d1ff311](./badges/cobertura-backend.svg)](docs/cobertura-backend.md)
+[![Cobertura backend — ac23365](./badges/cobertura-backend.svg)](docs/cobertura-backend.md)
 
 [Code Quality — evidência de 14/12/2026](docs/qualidade-2026-12-14.md)
 

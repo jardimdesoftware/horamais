@@ -1,0 +1,115 @@
+{
+  "source_revision": "ac23365c25bf1f16f4b88031403639ea30d37ba9",
+  "measured_on_local": "2026-12-14",
+  "timezone": "America/Sao_Paulo",
+  "generated_at_utc": "2026-12-15T01:24:03Z",
+  "tools": {
+    "configuration": "Release",
+    "coverlet": "6.0.4",
+    "reportgenerator": "5.5.1"
+  },
+  "tests": {
+    "passed": 167,
+    "integration": 46,
+    "total": 167,
+    "domain": 34,
+    "application": 87
+  },
+  "scope": {
+    "source_files_excluded": [],
+    "assemblies": 4,
+    "migrations_and_snapshot_included": true,
+    "external_services": "Google identity provider, email and object storage replaced only in the isolated test fixture; application JWT, registration tickets, HTTP, authorization, EF and PostgreSQL remain real"
+  },
+  "summary": {
+    "generatedon": "2026-12-15T01:24:03Z",
+    "parser": "MultiReport (3x Cobertura)",
+    "assemblies": 4,
+    "classes": 251,
+    "files": 271,
+    "coveredlines": 20671,
+    "uncoveredlines": 1742,
+    "coverablelines": 22413,
+    "totallines": 30505,
+    "linecoverage": 92.2,
+    "coveredbranches": 831,
+    "totalbranches": 1276,
+    "branchcoverage": 65.1,
+    "coveredmethods": 1031,
+    "fullcoveredmethods": 930,
+    "totalmethods": 1155,
+    "methodcoverage": 89.2,
+    "fullmethodcoverage": 80.5
+  },
+  "coverage": {
+    "assemblies": [
+      {
+        "name": "Back.API",
+        "classes": 25,
+        "coveredlines": 846,
+        "coverablelines": 1014,
+        "coverage": 83.4,
+        "coveredbranches": 146,
+        "totalbranches": 226,
+        "branchcoverage": 64.6,
+        "coveredmethods": 116,
+        "totalmethods": 133,
+        "methodcoverage": 87.2
+      },
+      {
+        "name": "Back.Application",
+        "classes": 140,
+        "coveredlines": 2157,
+        "coverablelines": 2382,
+        "coverage": 90.5,
+        "coveredbranches": 433,
+        "totalbranches": 674,
+        "branchcoverage": 64.2,
+        "coveredmethods": 493,
+        "totalmethods": 528,
+        "methodcoverage": 93.3
+      },
+      {
+        "name": "Back.Domain",
+        "classes": 28,
+        "coveredlines": 289,
+        "coverablelines": 320,
+        "coverage": 90.3,
+        "coveredbranches": 0,
+        "totalbranches": 0,
+        "branchcoverage": null,
+        "coveredmethods": 210,
+        "totalmethods": 219,
+        "methodcoverage": 95.8
+      },
+      {
+        "name": "Back.Infrastructure",
+        "classes": 58,
+        "coveredlines": 17379,
+        "coverablelines": 18697,
+        "coverage": 92.9,
+        "coveredbranches": 252,
+        "totalbranches": 376,
+        "branchcoverage": 67,
+        "coveredmethods": 212,
+        "totalmethods": 275,
+        "methodcoverage": 77
+      }
+    ]
+  },
+  "generated": {
+    "coveredlines": 16327.0,
+    "classes": 25,
+    "coverablelines": 17380.0
+  },
+  "other_classes": {
+    "coveredlines": 4344.0,
+    "linecoverage": 86.31,
+    "coverablelines": 5033.0
+  },
+  "gate": {
+    "minimum_line_percent": 90,
+    "local_passed": true,
+    "workflow": ".github/workflows/backend-quality.yml"
+  }
+}
